@@ -3,7 +3,7 @@ export const firebaseConfig = {
   apiKey: "AIzaSyCh-GzIl_bL-yaXJxI1pffl_fWKveijcfM",
   authDomain: "campusverse-6dade.firebaseapp.com",
   projectId: "campusverse-6dade",
-  appId:"1:1045394030264:web:ea8109ee797fb2be1a3e4d"
+  appId: "1:1045394030264:web:ea8109ee797fb2be1a3e4d"
 };
 
 export const isFirebaseConfigured =
@@ -13,5 +13,5 @@ export const isFirebaseConfigured =
     firebaseConfig.projectId &&
     firebaseConfig.appId
   ) &&
-  !firebaseConfig.apiKey.includes("AIzaSyCh-GzIl_bL-yaXJxI1pffl_fWKveijcfM") &&
-  !firebaseConfig.appId.includes("1:1045394030264:web:ea8109ee797fb2be1a3e4d");
+  !firebaseConfig.apiKey.startsWith("AIzaSyCh-GzIl_bL-yaXJxI1pffl_fWKveijcfM") &&
+  !firebaseConfig.appId.startsWith("1:1045394030264:web:ea8109ee797fb2be1a3e4d");
