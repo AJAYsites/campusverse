@@ -1,6 +1,13 @@
+
 import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithRedirect,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = "campusverse_v1";
 const defaultState = { xp: 0, quizzes: 0, name: "Student", email: "", photo: "", notes: 3 };
