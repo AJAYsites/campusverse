@@ -1,13 +1,7 @@
-
 import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithRedirect,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
 const $ = (id) => document.getElementById(id);
 const STORAGE_KEY = "campusverse_v1";
 const defaultState = { xp: 0, quizzes: 0, name: "Student", email: "", photo: "", notes: 3 };
@@ -100,17 +94,24 @@ $("nextQuestion").addEventListener("click",()=>{
 $("resetBtn").addEventListener("click",()=>{
   if(confirm("Reset XP and quiz progress on this device?")){state={...defaultState};save();renderStats();toast("Local progress reset.");}
 });
-$("googleBtn").addEventListener("click", async () => {
-  if (!isFirebaseConfigured || !firebaseAuth) {
-    $("authMessage").textContent = "Firebase setup needed first.";
-    return;
-  }
 
+
+$("googleBtn").addEventListener("click", async () => {
+  if (isFirebaseConfigured) {
   try {
-    const provider = new GoogleAuthProvider();
-    await signInWithRedirect(firebaseAuth, provider);
+    const app = initializeApp(firebaseConfig);
+    firebaseAuth = getAuth(app);
+
+    onAuthStateChanged(firebaseAuth, user => {
+      if (user) {
+        currentUser = user;
+        applyUser(user);
+      }
+    });
   } catch (error) {
-    $("authMessage").textContent = "Sign-in error: " + error.message;
+    $("authMessage").textContent =
+      "Firebase setup error: " + error.message;
+  }
   }
 });
 
