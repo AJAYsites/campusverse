@@ -110,7 +110,7 @@ $("googleBtn").addEventListener("click",async()=>{
 } catch (error) {
   $("authMessage").textContent =
     "Sign-in error: " + error.message;
-};
+});
 $("signOutBtn").addEventListener("click",async()=>{
   if(firebaseAuth){await signOut(firebaseAuth);currentUser=null;state.email="";state.photo="";save();$("signOutBtn").classList.add("hidden");$("authMessage").textContent="Signed out. Your XP remains saved on this device.";}
 });
