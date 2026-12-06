@@ -100,28 +100,17 @@ $("nextQuestion").addEventListener("click",()=>{
 $("resetBtn").addEventListener("click",()=>{
   if(confirm("Reset XP and quiz progress on this device?")){state={...defaultState};save();renderStats();toast("Local progress reset.");}
 });
-
-
 $("googleBtn").addEventListener("click", async () => {
-  if (isFirebaseConfigured) {
-  try {
-    const app = initializeApp(firebaseConfig);
-    firebaseAuth = getAuth(app);
-
-    onAuthStateChanged(firebaseAuth, user => {
-      if (user) {
-        currentUser = user;
-        applyUser(user);
-      }
-    });
-
-  } catch (error) {
-    $("authMessage").textContent =
-      "Firebase setup error: " + error.message;
+  if (!isFirebaseConfigured || !firebaseAuth) {
+    $("authMessage").textContent = "Firebase setup needed first.";
+    return;
   }
-} else {
-  $("authMessage").textContent =
-    "Firebase configuration is missing.";
+
+  try {
+    const provider = new GoogleAuthProvider();
+    await signInWithRedirect(firebaseAuth, provider);
+  } catch (error) {
+    $("authMessage").textContent = "Sign-in error: " + error.message;
   }
 });
 
