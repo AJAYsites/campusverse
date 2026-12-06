@@ -1,5 +1,5 @@
 import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 const $ = (id) => document.getElementById(id);
@@ -95,26 +95,11 @@ $("resetBtn").addEventListener("click",()=>{
   if(confirm("Reset XP and quiz progress on this device?")){state={...defaultState};save();renderStats();toast("Local progress reset.");}
 });
 
-
-$("googleBtn").addEventListener("click", async () => {
-  if (isFirebaseConfigured) {
-  try {
-    const app = initializeApp(firebaseConfig);
-    firebaseAuth = getAuth(app);
-
-    onAuthStateChanged(firebaseAuth, user => {
-      if (user) {
-        currentUser = user;
-        applyUser(user);
-      }
-    });
-  } catch (error) {
-    $("authMessage").textContent =
-      "Firebase setup error: " + error.message;
-  }
-  }
+$("googleBtn").addEventListener("click",async()=>{
+  if(!isFirebaseConfigured){$("authMessage").textContent="Google sign-in is not connected yet. Follow the Firebase setup guide in README.md, then add your config to firebase-config.js.";toast("Firebase setup needed first.");return;}
+  try{const provider=new GoogleAuthProvider();const result=await signInWithPopup(firebaseAuth,provider);currentUser=result.user;applyUser(currentUser);}
+  catch(error){$("authMessage").textContent="Sign-in did not finish: "+error.message;}
 });
-
 $("signOutBtn").addEventListener("click",async()=>{
   if(firebaseAuth){await signOut(firebaseAuth);currentUser=null;state.email="";state.photo="";save();$("signOutBtn").classList.add("hidden");$("authMessage").textContent="Signed out. Your XP remains saved on this device.";}
 });
