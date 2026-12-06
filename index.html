@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6c4df6">
+  <meta name="description" content="CAMPUSVERSE — Study, play and level up.">
+  <title>CAMPUSVERSE</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CAMPUSVERSE home"><span class="brand-mark">C</span><span>CAMPUS<span class="brand-accent">VERSE</span></span></a>
+      <div class="top-actions">
+        <span class="streak" title="Your experience points">⚡ <b id="xpTop">0</b> XP</span>
+        <button class="avatar" id="profileAvatar" aria-label="Open profile">S</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="dashboard" class="page active">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">YOUR CAMPUS. YOUR UNIVERSE.</span>
+            <h1>Make today<br>your <span class="gradient-text">level-up day.</span></h1>
+            <p>Learn a little. Play a little. Grow every day.</p>
+            <button class="primary-btn" data-go="study">Start learning <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="planet">✦</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="float f1">✧</span><span class="float f2">★</span><span class="float f3">✦</span></div>
+        </div>
+
+        <div class="welcome-row">
+          <div><p class="muted small">WELCOME BACK</p><h2 id="welcomeName">Student 👋</h2></div>
+          <div class="level-pill">LEVEL <b id="levelValue">1</b></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card lilac"><span class="stat-icon">⚡</span><div><strong id="xpValue">0</strong><small>Total XP</small></div></article>
+          <article class="stat-card peach"><span class="stat-icon">🎯</span><div><strong id="quizValue">0</strong><small>Quizzes played</small></div></article>
+          <article class="stat-card mint"><span class="stat-icon">📚</span><div><strong id="notesValue">3</strong><small>Starter notes</small></div></article>
+        </div>
+
+        <div class="section-heading"><div><p class="muted small">PICK YOUR NEXT MOVE</p><h2>Your zones</h2></div><span class="sparkle">✦</span></div>
+        <div class="zone-grid">
+          <button class="zone-card study-zone" data-go="study"><span class="zone-icon">📖</span><span><b>Study Zone</b><small>Notes & quick revision</small></span><span class="zone-arrow">↗</span></button>
+          <button class="zone-card game-zone" data-go="games"><span class="zone-icon">🎮</span><span><b>Game Zone</b><small>Play, learn, earn XP</small></span><span class="zone-arrow">↗</span></button>
+          <button class="zone-card challenge-zone" data-go="games"><span class="zone-icon">🧠</span><span><b>Brain Training</b><small>Give your mind a boost</small></span><span class="zone-arrow">↗</span></button>
+          <button class="zone-card profile-zone" data-go="profile"><span class="zone-icon">🏆</span><span><b>Your Progress</b><small>Track your level</small></span><span class="zone-arrow">↗</span></button>
+        </div>
+        <div class="tip-card"><span>💡</span><div><b>Small steps add up.</b><p>Complete one quiz today to earn your first XP.</p></div></div>
+      </section>
+
+      <section id="study" class="page">
+        <div class="page-heading"><p class="eyebrow">LEARN SOMETHING NEW</p><h1>Study <span class="gradient-text">Zone</span></h1><p class="muted">Quick starter notes for your semester journey.</p></div>
+        <div class="filter-row"><button class="filter active" data-subject="all">All</button><button class="filter" data-subject="Java">Java</button><button class="filter" data-subject="DBMS">DBMS</button><button class="filter" data-subject="ADS">ADS</button></div>
+        <div id="notesList" class="notes-list"></div>
+        <div class="tip-card"><span>✍️</span><div><b>Keep learning</b><p>These are starter summaries. Add your own class notes as you grow the project.</p></div></div>
+      </section>
+
+      <section id="games" class="page">
+        <div class="page-heading"><p class="eyebrow">PLAY SMART</p><h1>Game <span class="gradient-text">Zone</span></h1><p class="muted">Short challenges. Useful knowledge. Bonus XP.</p></div>
+        <article class="game-feature">
+          <div><span class="game-tag">DAILY BRAIN BOOST</span><h2>Quick Quiz</h2><p>Answer 5 questions and earn 10 XP for every correct answer.</p><button class="primary-btn" id="startQuiz">Play quiz <span>→</span></button></div>
+          <div class="game-emoji">🧩</div>
+        </article>
+        <div id="quizPanel" class="quiz-panel hidden">
+          <div class="quiz-top"><span id="questionCount">QUESTION 1/5</span><span id="quizScore">0 correct</span></div>
+          <div class="progress-track"><div id="quizProgress" class="progress-fill"></div></div>
+          <h2 id="questionText">Question goes here</h2>
+          <div id="answerOptions" class="answer-options"></div>
+          <p id="answerFeedback" class="feedback" aria-live="polite"></p>
+          <button id="nextQuestion" class="primary-btn hidden">Next question →</button>
+        </div>
+        <div class="section-heading"><div><p class="muted small">COMING SOON</p><h2>More ways to play</h2></div></div>
+        <div class="coming-grid"><div>⌨️ <b>Code Sprint</b><small>Coming soon</small></div><div>🔢 <b>Math Dash</b><small>Coming soon</small></div></div>
+      </section>
+
+      <section id="profile" class="page">
+        <div class="page-heading"><p class="eyebrow">YOUR JOURNEY</p><h1>My <span class="gradient-text">Profile</span></h1></div>
+        <div class="profile-card"><div class="big-avatar" id="bigAvatar">S</div><h2 id="profileName">Student</h2><p id="profileEmail" class="muted">Guest account</p><div class="level-pill">LEVEL <b id="profileLevel">1</b></div></div>
+        <div class="stats-grid"><article class="stat-card lilac"><span class="stat-icon">⚡</span><div><strong id="profileXP">0</strong><small>Total XP</small></div></article><article class="stat-card peach"><span class="stat-icon">🎯</span><div><strong id="profileQuizzes">0</strong><small>Quizzes played</small></div></article></div>
+        <div class="auth-card"><h3>Account</h3><p class="muted">Sign in to connect your account on supported devices. Google sign-in needs your own free Firebase setup.</p><button id="googleBtn" class="google-btn"><span class="google-g">G</span> Continue with Google</button><button id="signOutBtn" class="text-btn hidden">Sign out</button><p id="authMessage" class="small muted" aria-live="polite">You are using this device as a guest.</p></div>
+        <button id="resetBtn" class="text-btn danger">Reset local progress</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="dashboard"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-page="study"><span>▤</span><small>Study</small></button>
+      <button class="nav-item" data-page="games"><span>♧</span><small>Games</small></button>
+      <button class="nav-item" data-page="profile"><span>◉</span><small>Profile</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
