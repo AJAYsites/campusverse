@@ -104,9 +104,13 @@ $("resetBtn").addEventListener("click",()=>{
 
 $("googleBtn").addEventListener("click",async()=>{
   if(!isFirebaseConfigured){$("authMessage").textContent="Google sign-in is not connected yet. Follow the Firebase setup guide in README.md, then add your config to firebase-config.js.";toast("Firebase setup needed first.");return;}
-  try{const provider=new GoogleAuthProvider();const result=await signInWithPopup(firebaseAuth,provider);currentUser=result.user;applyUser(currentUser);}
-  catch(error){$("authMessage").textContent="Sign-in did not finish: "+error.message;}
-});
+  try {
+  const provider = new GoogleAuthProvider();
+  await signInWithRedirect(firebaseAuth, provider);
+} catch (error) {
+  $("authMessage").textContent =
+    "Sign-in error: " + error.message;
+};
 $("signOutBtn").addEventListener("click",async()=>{
   if(firebaseAuth){await signOut(firebaseAuth);currentUser=null;state.email="";state.photo="";save();$("signOutBtn").classList.add("hidden");$("authMessage").textContent="Signed out. Your XP remains saved on this device.";}
 });
