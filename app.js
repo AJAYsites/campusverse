@@ -119,7 +119,10 @@ function applyUser(user){
   $("authMessage").textContent="Signed in as "+state.email;$("signOutBtn").classList.remove("hidden");toast("Welcome to CAMPUSVERSE!");
 }
 if(isFirebaseConfigured){
-  try{const app=initializeApp(firebaseConfig);firebaseAuth=getAuth(app);onAuthStateChanged(firebaseAuth,user=>{if(user){currentUser=user;applyUser(user);}});}
+  try{const app=initializeApp(firebaseConfig);firebaseAuth=getAuth(app);onAuthStateChanged(firebaseAuth,user=>{if(user){currentUser=user;applyUser(user);}});getRedirectResult(firebaseAuth).catch(error => {
+  $("authMessage").textContent =
+    "Sign-in error: " + error.message;
+});}
   catch(e){$("authMessage").textContent="Firebase setup error: "+e.message;}
 }
 
