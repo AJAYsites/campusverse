@@ -103,18 +103,25 @@ $("resetBtn").addEventListener("click",()=>{
 
 
 $("googleBtn").addEventListener("click", async () => {
-  if (!isFirebaseConfigured) {
-    $("authMessage").textContent = "Firebase setup needed.";
-    toast("Firebase setup needed first.");
-    return;
-  }
-
+  if (isFirebaseConfigured) {
   try {
-    const provider = new GoogleAuthProvider();
-    await signInWithRedirect(firebaseAuth, provider);
+    const app = initializeApp(firebaseConfig);
+    firebaseAuth = getAuth(app);
+
+    onAuthStateChanged(firebaseAuth, user => {
+      if (user) {
+        currentUser = user;
+        applyUser(user);
+      }
+    });
+
   } catch (error) {
     $("authMessage").textContent =
-      "Sign-in error: " + error.message;
+      "Firebase setup error: " + error.message;
+  }
+} else {
+  $("authMessage").textContent =
+    "Firebase configuration is missing.";
   }
 });
 
