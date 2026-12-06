@@ -1,4 +1,5 @@
-// Replace the placeholder values with your Firebase project's Web App config.
+import { firebaseConfig, isFirebaseConfigured }
+from "./firebase-config.js";// Replace the placeholder values with your Firebase project's Web App config.
 // Never paste private service-account keys or passwords into this file.
 export const firebaseConfig = {
   apiKey: "AIzaSyCh-GzIl_bL-yaXJxI1pffl_fWKveijcfM",
