@@ -13,5 +13,5 @@ export const isFirebaseConfigured =
     firebaseConfig.projectId &&
     firebaseConfig.appId
   ) &&
-  !firebaseConfig.apiKey.includes("AIzaSyCh-GzIl_bL-yaXJxI1pffl_fWKveijcfM') &&
+  !firebaseConfig.apiKey.includes("AIzaSyCh-GzIl_bL-yaXJxI1pffl_fWKveijcfM") &&
   !firebaseConfig.appId.includes("1:1045394030264:web:ea8109ee797fb2be1a3e4d");
