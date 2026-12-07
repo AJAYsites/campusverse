@@ -1,5 +1,14 @@
-
-import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
+import {
+  firebaseConfig,
+  isFirebaseConfigured
+} from "./firebase-config.js?v=2";
+console.log("FIREBASE CONFIG CHECK:", {
+  configured: isFirebaseConfigured,
+  projectId: firebaseConfig.projectId,
+  apiKeyPresent: Boolean(firebaseConfig.apiKey),
+  authDomainPresent: Boolean(firebaseConfig.authDomain),
+  appIdPresent: Boolean(firebaseConfig.appId)
+});
 
 import {
   initializeApp,
